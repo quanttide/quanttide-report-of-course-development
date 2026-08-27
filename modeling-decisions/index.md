@@ -10,7 +10,7 @@
 
 ### CamelCase 契约
 
-所有字段名采用服务端 API 的 `camelCase`（如 `courseId`、`sortOrder`），各语言 SDK 与 API 字段一一对应，不做转换层。Python 侧用 Pydantic `alias` 在序列化边界桥接 `snake_case` ↔ `camelCase`，Go 和 Dart 直接使用 camelCase。
+所有字段名采用服务端 API 的 `camelCase`（如 `courseId`、`videoUrl`），各语言 SDK 与 API 字段一一对应，不做转换层。Python 侧用 Pydantic `alias` 在序列化边界桥接 `snake_case` ↔ `camelCase`，Go 和 Dart 直接使用 camelCase。
 
 ### Criterion 引用制
 
@@ -30,6 +30,10 @@ Lesson 和 Scene 以 `criteria` 字段引用验收标准 ID 列表，不内嵌 C
 | 序列化 | `encoding/json` 内建 | Pydantic 内建 | 手写 `fromJson` / `toJson` |
 
 Go 包是唯一事实源——各语言 SDK 与服务端实现均与其对齐。Python 用 `frozen=True` 保证实例不可变，与 Go 的值语义对齐。Dart 手写序列化是因为 Flutter 生态中 `json_serializable` 需要代码生成步骤，手写更直接。三语言的 JSON 字段名完全一致（camelCase），确保 API 契约的跨语言一致性。
+
+### name 兼任 slug
+
+`name`（Course 的名称）本身符合 slug 标准，既可用于构建可读路径，也可用于排序编排。Lesson 和 Scene 的 `title` 仅用于展示，不兼任 slug。
 
 ## 实体清单
 
