@@ -1,6 +1,6 @@
 # Scene 场景
 
-视频片段，互动课时的基本单元。
+视频片段，互动课时的基本单元，通过课时子路由按需加载。
 
 ```go
 type Scene struct {
@@ -8,7 +8,7 @@ type Scene struct {
     LessonID  string   `json:"lessonId"`
     Name      string   `json:"name"`
     Title     string   `json:"title,omitempty"`
-    VideoURL  string   `json:"videoUrl"`
+    Content   string   `json:"content"`
     Steps     []Step   `json:"steps,omitempty"`
     Choices   []Choice `json:"choices"`
     Criteria  []string `json:"criteria,omitempty"`
@@ -33,9 +33,9 @@ type Scene struct {
 
 可选的场景名称。有些场景只需要视频和分支，不需要额外的标题展示。
 
-### `videoUrl` — 本段视频地址
+### `content` — 内容地址
 
-场景的核心载体就是视频，因此 `videoUrl` 是必填字段。指向视频资源的完整 URL，客户端直接加载播放。
+场景的核心载体，必填。指向内容资源的完整 URL，客户端直接加载播放。
 
 ### `steps` — 操作步骤列表
 
@@ -53,5 +53,5 @@ type Scene struct {
 
 - **Scene 不内嵌于课程树**——通过 `GET /lessons/{lessonId}/scenes` 按需加载，避免课程树数据量膨胀。一个课时可能有十几个场景，全部展开会导致课程列表响应过大。
 - **`choices` 契约必填**——空数组和「字段缺失」在语义上是不同的：空数组表示「这个场景没有分支，是终结场景」；字段缺失表示「契约不完整」。必填保证了客户端的解析逻辑统一。
-- **`videoUrl` 必填**——场景的核心载体是视频。没有视频的场景不构成场景，这是场景与 Step 的本质区别。
+- **`content` 必填**——场景的核心载体是内容资源。没有内容的场景不构成场景，这是场景与 Step 的本质区别。
 - **`title` 可选**——有些场景只需要视频和分支，不需要额外的标题展示。这比强制要求标题更灵活。

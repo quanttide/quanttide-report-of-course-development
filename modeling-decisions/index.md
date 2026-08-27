@@ -1,6 +1,6 @@
 # 建模决策
 
-基于 [course-toolkit](https://github.com/quanttide/quanttide-course-toolkit)（`packages/default/`）的 Go 包定义与 [课程域规格](../../../docs/specification/course/)（`docs/specification/`），逐实体解释字段设计与关键取舍。
+基于 [course-toolkit](https://github.com/quanttide/quanttide-course-toolkit)（`packages/default/`）的 Go 包定义与[课程域规格](../../../docs/specification/course/)（`docs/specification/`），逐实体解释字段设计与关键取舍。
 
 ## 总体决策
 
@@ -10,7 +10,7 @@
 
 ### CamelCase 契约
 
-所有字段名采用服务端 API 的 `camelCase`（如 `courseId`、`videoUrl`），各语言 SDK 与 API 字段一一对应，不做转换层。Python 侧用 Pydantic `alias` 在序列化边界桥接 `snake_case` ↔ `camelCase`，Go 和 Dart 直接使用 camelCase。
+所有字段名采用服务端 API 的 `camelCase`（如 `courseId`、`content`），各语言 SDK 与 API 字段一一对应，不做转换层。Python 侧用 Pydantic `alias` 在序列化边界桥接 `snake_case` ↔ `camelCase`，Go 和 Dart 直接使用 camelCase。
 
 ### Criterion 引用制
 
@@ -33,7 +33,7 @@ Go 包是唯一事实源——各语言 SDK 与服务端实现均与其对齐。
 
 ### name 兼任 slug
 
-`name`（Course 的名称）本身符合 slug 标准，既可用于构建可读路径，也可用于排序编排。Lesson 和 Scene 的 `title` 仅用于展示，不兼任 slug。
+Course、Lesson、Scene 均有 `name` 字段，本身符合 slug 标准，既可用于构建可读路径，也可用于排序编排，不需要额外的 `slug` 字段。Lesson 和 Scene 的 `title` 仅用于展示，不兼任 slug。
 
 ## 实体清单
 

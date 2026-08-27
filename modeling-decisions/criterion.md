@@ -5,7 +5,6 @@
 ```go
 type Criterion struct {
     ID          string `json:"id"`
-    LessonID    string `json:"lessonId"`
     SceneID     string `json:"sceneId,omitempty"`
     Title       string `json:"title"`
     Description string `json:"description"`
@@ -16,11 +15,7 @@ type Criterion struct {
 
 ### `id` — 唯一标识
 
-验收标准的内部主键，全局唯一。学习云完成记录的 `criterion_id` 直连此 ID——这是跨域对接的锚点。
-
-### `lessonId` — 所属课时
-
-指向父级 Lesson 的外键。验收标准通过此字段挂载到课时下。一个课时下的所有验收标准（无论场景级还是课时级）都通过此字段关联。
+验收标准的内部主键，UUID，全局唯一。学习云完成记录的 `criterion_id` 直连此 ID——这是跨域对接的锚点。
 
 ### `sceneId` — 所属场景
 
