@@ -1,5 +1,5 @@
 # quanttide-report-of-course-development
-课程开发报告
+课程研发报告
 
 ## 决策报告
 

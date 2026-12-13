@@ -2,15 +2,15 @@
 
 ## 现实映射
 
-Lesson 映射现实世界中「一节课」。它是教学内容的最小独立组织单元——一个 Lesson 覆盖一个主题，可以独立编排和加载。
+Lesson 映射现实世界中"一节课"。它是教学内容的最小独立组织单元——一个 Lesson 覆盖一个主题，可以独立编排和加载。
 
-Lesson 在课程树中是中间层：向上挂载到 Course，向下包含若干 Scene。它的存在解决了两个问题：一是给课程树提供合理的层级粒度（Course 太粗，Scene 太细），二是给「一节课 45 分钟」这个教学节奏提供对齐点。
+Lesson 在课程树中是中间层：向上挂载到 Course，向下包含若干 Scene。它的存在解决了两个问题：一是给课程树提供合理的层级粒度（Course 太粗，Scene 太细），二是给"一节课 45 分钟"这个教学节奏提供对齐点。
 
 ## 模型关系
 
 Lesson 向上通过 `courseId` 挂载到 Course，向下通过 `scenes` 引用 Scene。课程树的层级清晰：Course 管组织，Lesson 管内容，Scene 管互动。
 
-Lesson 不持有 `criteria` 字段。课时级的验收标准通过 API 路由（`GET /lessons/{lessonId}/criteria`）关联，不在实体层面建立硬链接。这保持了 Lesson 的简洁——它只关心「包含哪些场景」，不关心「怎么验收」。
+Lesson 不持有 `criteria` 字段。课时级的验收标准通过 API 路由（`GET /lessons/{lessonId}/criteria`）关联，不在实体层面建立硬链接。这保持了 Lesson 的简洁——它只关心"包含哪些场景"，不关心"怎么验收"。
 
 ## 字段
 
